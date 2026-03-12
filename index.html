@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Generate a <br><span>Random Password</span></h1>
+        <div class="display">
+            <input type="text" id="password" placeholder="Password">
+            <img src="images/copy.png" onclick="copyPass()" >
+        </div>
+        <button onclick="createPassword()"><img src="images/generate.png">Generate</button>
+    </div>
+    <script>
+        const passwordBox=document.getElementById("password");
+        const len =12 ; 
+        const upper="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const lower="abcdefghijklmnopqrstuvwxyz";
+        const num ="0123456789";
+        const sym="!@#$%^&*()_|?/><:';{}";
+        const allChar = upper+lower+num+sym;
+        function createPassword(){
+            let pass = "";
+            pass += upper[Math.floor(Math.random()*upper.length)];
+            pass += lower[Math.floor(Math.random()*lower.length)];
+            pass += num[Math.floor(Math.random()*num.length)];
+            pass += sym[Math.floor(Math.random()*sym.length)];
+
+            while(pass.length<len){
+                pass += allChar[Math.floor(Math.random()*allChar.length)];
+            }
+            passwordBox.value=pass;
+        }
+        function copyPass(){
+            passwordBox.select();
+            navigator.clipboard.writeText(passwordBox.value);
+        }
+    </script>
+</body>
+</html>
